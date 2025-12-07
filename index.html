@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>욕하는 고양이</title>
+  <style>
+    :root{--bg:#f7f7f9;--cat:#333;--bubble:#fff;--accent:#ffb3b3}
+    body{font-family:Apple SD Gothic Neo, Malgun Gothic, "맑은 고딕", Arial, sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:linear-gradient(180deg,#f0f8ff, #f7f7f9)}
+    .card{background:var(--bg);border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.08);width:380px;max-width:94vw;text-align:center}
+    .cat{font-size:96px;line-height:1;margin:0}
+    .bubble{position:relative;display:inline-block;background:var(--bubble);padding:12px 16px;border-radius:14px;margin-top:14px;max-width:100%;box-shadow:0 6px 18px rgba(0,0,0,0.08);color:#222}
+    .bubble:after{content:'';position:absolute;left:24px;bottom:-14px;border-width:14px 10px 0 10px;border-style:solid;border-color:var(--bubble) transparent transparent transparent}
+    .target{display:block;margin-top:8px;font-size:13px;color:#666}
+    button{margin-top:18px;background:var(--accent);border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 12px rgba(255,179,179,0.25)}
+    button:active{transform:translateY(2px)}
+    .small{font-size:12px;color:#999;margin-top:8px}
+    /* playful wiggle */
+    .cat.wiggle{animation:wiggle 900ms ease-in-out}
+    @keyframes wiggle{0%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+  </style>
+</head>
+<body>
+  <div class="card" role="application" aria-label="욕하는 고양이 위젯">
+    <div class="cat" id="cat">😼</div>
+    <div class="bubble" id="bubble">안녕? 준비됐어.</div>
+    <div class="target">(대상: <strong>강하늘</strong>)</div>
+    <button id="shout">더 욕하게 하기</button>
+    <div class="small">유머용입니다 — 과도한 모욕은 삼가해주세요.</div>
+  </div>
+
+  <script>
+    const insults = [
+      '강하늘, 그 표정 뭐야? 연기가 너무 오글거려!',
+      '강하늘, 오늘은 촬영 쉬는날인가? 연기 연습도 쉬었네.',
+      '강하늘, 그 헤어스타일 대체 누구 생각이야?',
+      '강하늘, 대사 외우다 말았지? 목소리도 멍~해.',
+      '강하늘, 카메라가 아깝다...',
+      '강하늘, 연기력 업그레이드 필요함. 업데이트 언제?',
+      '강하늘, 표정이 항상 저래? 감정 좀 다양하게 해봐.'
+    ];
+
+    const bubble = document.getElementById('bubble');
+    const cat = document.getElementById('cat');
+    const btn = document.getElementById('shout');
+
+    function saySomething(){
+      const idx = Math.floor(Math.random()*insults.length);
+      bubble.textContent = insults[idx];
+      // small playful animation
+      cat.classList.remove('wiggle');
+      void cat.offsetWidth; // force reflow
+      cat.classList.add('wiggle');
+    }
+
+    btn.addEventListener('click', saySomething);
+
+    // let the cat start with a line after a short delay
+    setTimeout(saySomething, 700);
+  </script>
+</body>
+</html>
